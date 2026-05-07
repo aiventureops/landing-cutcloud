@@ -169,8 +169,14 @@
   </footer>
 
   <script>
+    const FORM_API = 'https://enable-aaa-finished-tions.trycloudflare.com/submit';
     function handleSubmit(e) {
       e.preventDefault();
+      const email = e.target.querySelector('input[type=email]').value;
+      fetch(FORM_API, {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ email, product: 'cutcloud' })
+      }).catch(() => {});
       e.target.innerHTML = '<p class="text-blue-400 text-sm font-semibold">✓ You\'re on the list. We\'ll reach out shortly.</p>';
     }
   </script>
