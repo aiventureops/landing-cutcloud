@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CutCloud AI — Cut Your AWS Bill by 30%</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    * { font-family: 'Inter', sans-serif; }
+    .blue-glow { box-shadow: 0 0 40px rgba(59,130,246,0.12); }
+    .saving-bar { transition: width 1.5s ease; }
+  </style>
+</head>
+<body class="bg-[#060b18] text-white min-h-screen">
+
+  <!-- Nav -->
+  <nav class="border-b border-white/5 px-6 py-4">
+    <div class="max-w-5xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
+        </div>
+        <span class="font-bold text-white">CutCloud AI</span>
+      </div>
+      <a href="#waitlist" class="bg-blue-600 hover:bg-blue-500 text-white font-semibold px-5 py-2 rounded-lg text-sm transition">Get early access</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="max-w-4xl mx-auto px-6 pt-24 pb-20 text-center">
+    <div class="inline-flex items-center gap-2 bg-blue-500/10 border border-blue-500/20 rounded-full px-4 py-1.5 mb-8">
+      <span class="text-blue-400 text-sm font-medium">🎯 Average customer saves $2,300/month</span>
+    </div>
+    <h1 class="text-5xl md:text-6xl font-extrabold leading-tight mb-6">
+      Cut your AWS bill<br/><span class="text-blue-400">by 30% in 30 days</span>
+    </h1>
+    <p class="text-xl text-white/55 max-w-2xl mx-auto mb-10">
+      Connect your AWS account in 5 minutes. Our AI analyzes your spend, finds waste, and gives you a ranked list of actions — with exact dollar savings per item. No consultants. No guesswork.
+    </p>
+    <form class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto mb-4" onsubmit="handleSubmit(event)">
+      <input type="email" placeholder="you@company.com" required
+        class="flex-1 bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-blue-500 transition" />
+      <button type="submit" class="bg-blue-600 hover:bg-blue-500 text-white font-semibold px-6 py-3 rounded-lg transition">
+        Get early access
+      </button>
+    </form>
+    <p class="text-white/30 text-sm">Free analysis · Read-only IAM · No code required</p>
+  </section>
+
+  <!-- Savings visualization -->
+  <section class="max-w-3xl mx-auto px-6 pb-20">
+    <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-8 blue-glow">
+      <p class="text-white/50 text-sm font-medium mb-6 uppercase tracking-wider">Sample recommendations for a $12,000/mo AWS account</p>
+      <div class="space-y-5">
+        <div>
+          <div class="flex justify-between text-sm mb-2">
+            <span class="font-medium">Right-size 8 over-provisioned EC2 instances</span>
+            <span class="text-green-400 font-semibold">−$1,840/mo</span>
+          </div>
+          <div class="h-2 bg-white/5 rounded-full"><div class="h-2 bg-green-400 rounded-full" style="width:72%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-sm mb-2">
+            <span class="font-medium">Delete 3 unused Elastic IPs</span>
+            <span class="text-blue-400 font-semibold">−$108/mo</span>
+          </div>
+          <div class="h-2 bg-white/5 rounded-full"><div class="h-2 bg-blue-400 rounded-full" style="width:18%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-sm mb-2">
+            <span class="font-medium">Move S3 cold data to Glacier</span>
+            <span class="text-purple-400 font-semibold">−$430/mo</span>
+          </div>
+          <div class="h-2 bg-white/5 rounded-full"><div class="h-2 bg-purple-400 rounded-full" style="width:35%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-sm mb-2">
+            <span class="font-medium">Switch 6 RDS instances to reserved pricing</span>
+            <span class="text-yellow-400 font-semibold">−$620/mo</span>
+          </div>
+          <div class="h-2 bg-white/5 rounded-full"><div class="h-2 bg-yellow-400 rounded-full" style="width:52%"></div></div>
+        </div>
+        <div class="pt-3 border-t border-white/10 flex justify-between">
+          <span class="font-semibold">Total potential savings</span>
+          <span class="text-green-400 font-bold text-lg">−$2,998/mo</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="max-w-4xl mx-auto px-6 pb-20">
+    <h2 class="text-2xl font-bold text-center mb-14 text-white/80">Up and running in 5 minutes</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="text-center">
+        <div class="w-14 h-14 bg-blue-500/10 border border-blue-500/20 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4">🔗</div>
+        <h3 class="font-semibold mb-2">1. Connect AWS</h3>
+        <p class="text-white/45 text-sm leading-relaxed">Create a read-only IAM role in your account. We guide you step by step. No write permissions — ever.</p>
+      </div>
+      <div class="text-center">
+        <div class="w-14 h-14 bg-blue-500/10 border border-blue-500/20 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4">🤖</div>
+        <h3 class="font-semibold mb-2">2. AI analyzes your spend</h3>
+        <p class="text-white/45 text-sm leading-relaxed">We pull your Cost Explorer data and run it through our recommendations engine. Analysis is ready in seconds.</p>
+      </div>
+      <div class="text-center">
+        <div class="w-14 h-14 bg-blue-500/10 border border-blue-500/20 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4">📉</div>
+        <h3 class="font-semibold mb-2">3. Act on ranked savings</h3>
+        <p class="text-white/45 text-sm leading-relaxed">Each recommendation shows exact steps and estimated savings. Start with the biggest wins. Track your progress.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="bg-white/[0.02] border-y border-white/5 py-16">
+    <div class="max-w-5xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      <div><p class="text-4xl font-extrabold text-blue-400 mb-1">30%</p><p class="text-white/50 text-sm">avg bill reduction</p></div>
+      <div><p class="text-4xl font-extrabold text-blue-400 mb-1">5 min</p><p class="text-white/50 text-sm">to connect</p></div>
+      <div><p class="text-4xl font-extrabold text-blue-400 mb-1">0</p><p class="text-white/50 text-sm">write permissions</p></div>
+      <div><p class="text-4xl font-extrabold text-blue-400 mb-1">∞</p><p class="text-white/50 text-sm">AWS accounts</p></div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="max-w-4xl mx-auto px-6 py-20">
+    <h2 class="text-2xl font-bold text-center mb-12 text-white/80">Pricing</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-white/[0.03] border border-white/8 rounded-xl p-6">
+        <p class="text-white/50 text-sm font-medium mb-1">Free</p>
+        <p class="text-3xl font-bold mb-1">$0<span class="text-base font-normal text-white/40">/mo</span></p>
+        <p class="text-white/30 text-xs mb-4">1 AWS account</p>
+        <ul class="space-y-2 text-sm text-white/60">
+          <li>✓ Full cost analysis</li><li>✓ Top 5 recommendations</li><li>✓ Monthly refresh</li>
+        </ul>
+      </div>
+      <div class="bg-blue-500/5 border border-blue-500/30 rounded-xl p-6 relative">
+        <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full">POPULAR</div>
+        <p class="text-blue-400 text-sm font-medium mb-1">Pro</p>
+        <p class="text-3xl font-bold mb-1">$29<span class="text-base font-normal text-white/40">/mo</span></p>
+        <p class="text-white/30 text-xs mb-4">Up to 5 accounts</p>
+        <ul class="space-y-2 text-sm text-white/60">
+          <li>✓ Unlimited recommendations</li><li>✓ Daily refresh</li><li>✓ Savings tracker</li><li>✓ Slack alerts</li>
+        </ul>
+      </div>
+      <div class="bg-white/[0.03] border border-white/8 rounded-xl p-6">
+        <p class="text-white/50 text-sm font-medium mb-1">Growth</p>
+        <p class="text-3xl font-bold mb-1">$99<span class="text-base font-normal text-white/40">/mo</span></p>
+        <p class="text-white/30 text-xs mb-4">Unlimited accounts</p>
+        <ul class="space-y-2 text-sm text-white/60">
+          <li>✓ Multi-account dashboard</li><li>✓ Team access</li><li>✓ Custom reports</li><li>✓ Priority support</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="waitlist" class="max-w-2xl mx-auto px-6 pb-32 text-center">
+    <h2 class="text-3xl font-bold mb-4">See how much you can save</h2>
+    <p class="text-white/50 mb-8">Free analysis for the first 200 AWS accounts. No card required.</p>
+    <form class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" onsubmit="handleSubmit(event)">
+      <input type="email" placeholder="you@company.com" required
+        class="flex-1 bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-blue-500 transition" />
+      <button type="submit" class="bg-blue-600 hover:bg-blue-500 text-white font-semibold px-6 py-3 rounded-lg transition">Get early access</button>
+    </form>
+  </section>
+
+  <footer class="border-t border-white/5 text-center py-8 text-white/25 text-sm">
+    © 2026 CutCloud AI · SOC 2 compliant · Read-only AWS access
+  </footer>
+
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      e.target.innerHTML = '<p class="text-blue-400 text-sm font-semibold">✓ You\'re on the list. We\'ll reach out shortly.</p>';
+    }
+  </script>
+</body>
+</html>
