@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CutCloud AI — Cut Your AWS Bill by 30%</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script async src="https://tally.so/widgets/embed.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
     * { font-family: 'Inter', sans-serif; }
@@ -38,14 +39,11 @@
     <p class="text-xl text-white/55 max-w-2xl mx-auto mb-10">
       Connect your AWS account in 5 minutes. Our AI analyzes your spend, finds waste, and gives you a ranked list of actions — with exact dollar savings per item. No consultants. No guesswork.
     </p>
-    <form class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto mb-4" onsubmit="handleSubmit(event)">
-      <input type="email" placeholder="you@company.com" required
-        class="flex-1 bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-blue-500 transition" />
-      <button type="submit" class="bg-blue-600 hover:bg-blue-500 text-white font-semibold px-6 py-3 rounded-lg transition">
-        Get early access
-      </button>
-    </form>
-    <p class="text-white/30 text-sm">Free analysis · Read-only IAM · No code required</p>
+    <button data-tally-open="9q2zeV" data-tally-emoji-text="☁️" data-tally-emoji-animation="wave"
+      class="bg-blue-600 hover:bg-blue-500 text-white font-semibold px-8 py-3 rounded-lg transition">
+      Get early access
+    </button>
+    <p class="text-white/30 text-sm mt-3">Free analysis · Read-only IAM · No code required</p>
   </section>
 
   <!-- Savings visualization -->
@@ -157,28 +155,15 @@
   <section id="waitlist" class="max-w-2xl mx-auto px-6 pb-32 text-center">
     <h2 class="text-3xl font-bold mb-4">See how much you can save</h2>
     <p class="text-white/50 mb-8">Free analysis for the first 200 AWS accounts. No card required.</p>
-    <form class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" onsubmit="handleSubmit(event)">
-      <input type="email" placeholder="you@company.com" required
-        class="flex-1 bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-blue-500 transition" />
-      <button type="submit" class="bg-blue-600 hover:bg-blue-500 text-white font-semibold px-6 py-3 rounded-lg transition">Get early access</button>
-    </form>
+    <button data-tally-open="9q2zeV" data-tally-emoji-text="☁️" data-tally-emoji-animation="wave"
+      class="bg-blue-600 hover:bg-blue-500 text-white font-semibold px-8 py-3 rounded-lg transition">
+      Get early access
+    </button>
   </section>
 
   <footer class="border-t border-white/5 text-center py-8 text-white/25 text-sm">
     © 2026 CutCloud AI · SOC 2 compliant · Read-only AWS access
   </footer>
-
-  <script>
-    const FORM_API = 'https://enable-aaa-finished-tions.trycloudflare.com/submit';
-    function handleSubmit(e) {
-      e.preventDefault();
-      const email = e.target.querySelector('input[type=email]').value;
-      fetch(FORM_API, {
-        method: 'POST', headers: {'Content-Type':'application/json'},
-        body: JSON.stringify({ email, product: 'cutcloud' })
-      }).catch(() => {});
-      e.target.innerHTML = '<p class="text-blue-400 text-sm font-semibold">✓ You\'re on the list. We\'ll reach out shortly.</p>';
-    }
   </script>
 </body>
 </html>
